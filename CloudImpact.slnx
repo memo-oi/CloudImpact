@@ -1,1 +1,9 @@
-<Solution />
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CloudImpact.Api/CloudImpact.Api.csproj" />
+    <Project Path="src/CloudImpact.Core/CloudImpact.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CloudImpact.UnitTests/CloudImpact.UnitTests.csproj" />
+  </Folder>
+</Solution>
