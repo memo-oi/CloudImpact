@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.0.1" />
+    <EmbeddedResource Include="Impact.sql" LogicalName="Impact.sql" />
     <ProjectReference Include="..\CloudImpact.Core\CloudImpact.Core.csproj" />
   </ItemGroup>
 

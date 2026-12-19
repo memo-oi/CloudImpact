@@ -1,0 +1,51 @@
+{
+  "topologyVersion": "depth",
+  "resources": [
+    {
+      "id": "db-core",
+      "kind": "Database"
+    },
+    {
+      "id": "svc-1",
+      "kind": "Service"
+    },
+    {
+      "id": "svc-2",
+      "kind": "Service"
+    },
+    {
+      "id": "svc-3",
+      "kind": "Service"
+    },
+    {
+      "id": "svc-4",
+      "kind": "Service"
+    },
+    {
+      "id": "svc-5",
+      "kind": "Service"
+    }
+  ],
+  "dependencies": [
+    {
+      "fromId": "svc-1",
+      "toId": "db-core"
+    },
+    {
+      "fromId": "svc-2",
+      "toId": "svc-1"
+    },
+    {
+      "fromId": "svc-3",
+      "toId": "svc-2"
+    },
+    {
+      "fromId": "svc-4",
+      "toId": "svc-3"
+    },
+    {
+      "fromId": "svc-5",
+      "toId": "svc-4"
+    }
+  ]
+}

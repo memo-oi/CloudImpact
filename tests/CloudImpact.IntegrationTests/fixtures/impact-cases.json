@@ -1,0 +1,447 @@
+[
+  {
+    "topologyVersion": "v1",
+    "resourceId": "partner-api",
+    "impacts": []
+  },
+  {
+    "topologyVersion": "v1",
+    "resourceId": "loan-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "loan-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v1",
+    "resourceId": "payout-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "payout-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v1",
+    "resourceId": "db-core",
+    "impacts": [
+      {
+        "serviceId": "loan-api",
+        "hops": 1,
+        "path": [
+          "loan-api",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "payout-api",
+        "hops": 1,
+        "path": [
+          "payout-api",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "partner-api",
+        "hops": 2,
+        "path": [
+          "partner-api",
+          "loan-api",
+          "db-core"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v1",
+    "resourceId": "report-api",
+    "impacts": []
+  },
+  {
+    "topologyVersion": "v1",
+    "resourceId": "db-report",
+    "impacts": [
+      {
+        "serviceId": "report-api",
+        "hops": 1,
+        "path": [
+          "report-api",
+          "db-report"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "partner-api",
+    "impacts": []
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "loan-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "loan-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "payout-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "payout-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "db-core",
+    "impacts": [
+      {
+        "serviceId": "loan-api",
+        "hops": 1,
+        "path": [
+          "loan-api",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "partner-api",
+        "hops": 2,
+        "path": [
+          "partner-api",
+          "loan-api",
+          "db-core"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "report-api",
+    "impacts": []
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "db-report",
+    "impacts": [
+      {
+        "serviceId": "report-api",
+        "hops": 1,
+        "path": [
+          "report-api",
+          "db-report"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "v2",
+    "resourceId": "db-payout",
+    "impacts": [
+      {
+        "serviceId": "payout-api",
+        "hops": 1,
+        "path": [
+          "payout-api",
+          "db-payout"
+        ]
+      },
+      {
+        "serviceId": "partner-api",
+        "hops": 2,
+        "path": [
+          "partner-api",
+          "payout-api",
+          "db-payout"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "partner-api",
+    "impacts": [
+      {
+        "serviceId": "loan-api",
+        "hops": 1,
+        "path": [
+          "loan-api",
+          "partner-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "loan-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "loan-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "payout-api",
+    "impacts": [
+      {
+        "serviceId": "partner-api",
+        "hops": 1,
+        "path": [
+          "partner-api",
+          "payout-api"
+        ]
+      },
+      {
+        "serviceId": "loan-api",
+        "hops": 2,
+        "path": [
+          "loan-api",
+          "partner-api",
+          "payout-api"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "db-core",
+    "impacts": [
+      {
+        "serviceId": "loan-api",
+        "hops": 1,
+        "path": [
+          "loan-api",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "payout-api",
+        "hops": 1,
+        "path": [
+          "payout-api",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "partner-api",
+        "hops": 2,
+        "path": [
+          "partner-api",
+          "loan-api",
+          "db-core"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "report-api",
+    "impacts": []
+  },
+  {
+    "topologyVersion": "cycle",
+    "resourceId": "db-report",
+    "impacts": [
+      {
+        "serviceId": "report-api",
+        "hops": 1,
+        "path": [
+          "report-api",
+          "db-report"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "db-core",
+    "impacts": [
+      {
+        "serviceId": "svc-1",
+        "hops": 1,
+        "path": [
+          "svc-1",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "svc-2",
+        "hops": 2,
+        "path": [
+          "svc-2",
+          "svc-1",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "svc-3",
+        "hops": 3,
+        "path": [
+          "svc-3",
+          "svc-2",
+          "svc-1",
+          "db-core"
+        ]
+      },
+      {
+        "serviceId": "svc-4",
+        "hops": 4,
+        "path": [
+          "svc-4",
+          "svc-3",
+          "svc-2",
+          "svc-1",
+          "db-core"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "svc-1",
+    "impacts": [
+      {
+        "serviceId": "svc-2",
+        "hops": 1,
+        "path": [
+          "svc-2",
+          "svc-1"
+        ]
+      },
+      {
+        "serviceId": "svc-3",
+        "hops": 2,
+        "path": [
+          "svc-3",
+          "svc-2",
+          "svc-1"
+        ]
+      },
+      {
+        "serviceId": "svc-4",
+        "hops": 3,
+        "path": [
+          "svc-4",
+          "svc-3",
+          "svc-2",
+          "svc-1"
+        ]
+      },
+      {
+        "serviceId": "svc-5",
+        "hops": 4,
+        "path": [
+          "svc-5",
+          "svc-4",
+          "svc-3",
+          "svc-2",
+          "svc-1"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "svc-2",
+    "impacts": [
+      {
+        "serviceId": "svc-3",
+        "hops": 1,
+        "path": [
+          "svc-3",
+          "svc-2"
+        ]
+      },
+      {
+        "serviceId": "svc-4",
+        "hops": 2,
+        "path": [
+          "svc-4",
+          "svc-3",
+          "svc-2"
+        ]
+      },
+      {
+        "serviceId": "svc-5",
+        "hops": 3,
+        "path": [
+          "svc-5",
+          "svc-4",
+          "svc-3",
+          "svc-2"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "svc-3",
+    "impacts": [
+      {
+        "serviceId": "svc-4",
+        "hops": 1,
+        "path": [
+          "svc-4",
+          "svc-3"
+        ]
+      },
+      {
+        "serviceId": "svc-5",
+        "hops": 2,
+        "path": [
+          "svc-5",
+          "svc-4",
+          "svc-3"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "svc-4",
+    "impacts": [
+      {
+        "serviceId": "svc-5",
+        "hops": 1,
+        "path": [
+          "svc-5",
+          "svc-4"
+        ]
+      }
+    ]
+  },
+  {
+    "topologyVersion": "depth",
+    "resourceId": "svc-5",
+    "impacts": []
+  }
+]

@@ -1,0 +1,16 @@
+name: CloudImpact CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore CloudImpact.slnx
+      - run: dotnet build CloudImpact.slnx -c Release --no-restore
+      - run: dotnet test CloudImpact.slnx -c Release --no-build

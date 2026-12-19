@@ -1,0 +1,55 @@
+{
+  "topologyVersion": "v2",
+  "resources": [
+    {
+      "id": "partner-api",
+      "kind": "Service"
+    },
+    {
+      "id": "loan-api",
+      "kind": "Service"
+    },
+    {
+      "id": "payout-api",
+      "kind": "Service"
+    },
+    {
+      "id": "db-core",
+      "kind": "Database"
+    },
+    {
+      "id": "report-api",
+      "kind": "Service"
+    },
+    {
+      "id": "db-report",
+      "kind": "Database"
+    },
+    {
+      "id": "db-payout",
+      "kind": "Database"
+    }
+  ],
+  "dependencies": [
+    {
+      "fromId": "partner-api",
+      "toId": "loan-api"
+    },
+    {
+      "fromId": "partner-api",
+      "toId": "payout-api"
+    },
+    {
+      "fromId": "loan-api",
+      "toId": "db-core"
+    },
+    {
+      "fromId": "payout-api",
+      "toId": "db-payout"
+    },
+    {
+      "fromId": "report-api",
+      "toId": "db-report"
+    }
+  ]
+}
