@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "eventId": "evt-001",
+      "resourceId": "db-core",
+      "topologyVersion": "v1",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 202
+  },
+  {
+    "request": {
+      "eventId": "evt-001",
+      "resourceId": "db-core",
+      "topologyVersion": "v1",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 200
+  },
+  {
+    "request": {
+      "eventId": "evt-001",
+      "resourceId": "payout-api",
+      "topologyVersion": "v1",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 409
+  },
+  {
+    "request": {
+      "eventId": "evt-002",
+      "resourceId": "db-core",
+      "topologyVersion": "v2",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 202
+  },
+  {
+    "request": {
+      "eventId": "evt-003",
+      "resourceId": "partner-api",
+      "topologyVersion": "v1",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 202
+  },
+  {
+    "request": {
+      "eventId": "evt-004",
+      "resourceId": "db-unknown",
+      "topologyVersion": "v1",
+      "observedAt": "2026-12-19T08:00:00Z"
+    },
+    "expectedHttpStatus": 404
+  },
+  {
+    "request": {
+      "eventId": "evt-005",
+      "resourceId": "db-core",
+      "topologyVersion": "v1"
+    },
+    "expectedHttpStatus": 400
+  }
+]

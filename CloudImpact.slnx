@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/CloudImpact.Api/CloudImpact.Api.csproj" />
     <Project Path="src/CloudImpact.Core/CloudImpact.Core.csproj" />
+    <Project Path="src/CloudImpact.Worker/CloudImpact.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CloudImpact.IntegrationTests/CloudImpact.IntegrationTests.csproj" />

@@ -34,6 +34,8 @@ psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f db/00-create.sql
 psql -h localhost -U postgres -d cloudimpact -v ON_ERROR_STOP=1 -f db/01-v1.sql
 ```
 
+Để dùng API sự cố, chạy thêm [03-incidents.sql](db/03-incidents.sql) rồi [04-outbox.sql](db/04-outbox.sql) trong database `cloudimpact`. Nếu đã chạy 03 thì chỉ cần chạy 04.
+
 ### 2. Cấu hình và khởi động API
 
 API đọc chuỗi kết nối từ `ConnectionStrings:CloudImpact`. Để cấu hình cho phiên PowerShell hiện tại, nhập chuỗi kết nối khi được hỏi. Thay các giá trị trong dấu ngoặc nhọn bằng thông tin của bạn.
@@ -91,6 +93,48 @@ Kết quả cho `v1/db-core`
 
 Truy vấn chỉ xét các đường dài **1–4 cạnh** trong cùng phiên bản, loại bỏ vòng lặp và chỉ trả về nút loại `Service`. Nếu hai đường ngắn bằng nhau, truy vấn so sánh từng ID từ dịch vụ đến gốc theo thứ tự ASCII. Vì vậy đường qua `loan-api` được chọn trước đường qua `payout-api`. Kết quả sắp theo `hops`, rồi `serviceId` tăng dần.
 
+### Tiếp nhận sự cố
+
+Gửi `POST /api/v1/incidents` trên Swagger với dữ liệu sau.
+
+```json
+{
+  "eventId": "evt-001",
+  "resourceId": "db-core",
+  "topologyVersion": "v1",
+  "observedAt": "2026-12-19T15:00:00+07:00"
+}
+```
+
+Lần đầu trả 202 và đường dẫn `GET /api/v1/incidents/evt-001` trong header `Location`. Gửi lại cùng nội dung trả 200, kể cả khi dùng thời điểm tương đương `2026-12-19T08:00:00Z`. PostgreSQL lưu đến micro giây. Dùng lại ID với nội dung khác trả 409. Dữ liệu sai trả 400, nguồn hoặc sự cố không tồn tại trả 404.
+
+`eventId` dài 1–256 ký tự ASCII, gồm chữ, số, dấu gạch ngang, gạch dưới và dấu chấm ở sau ký tự đầu. API lưu sự cố mới ở trạng thái `Pending` và một thông điệp `ResourceDown.v1` vào bảng `outbox` trong cùng giao dịch. Nếu ghi outbox lỗi, PostgreSQL hủy cả hai lần ghi. Gửi lại cùng ID không tạo thêm thông điệp. Worker chuyển thông điệp có đích `resource-down` sang topic Kafka `resource-down.v1`. Script 04 không tạo thông điệp cho sự cố cũ. Worker mới phát sự kiện. Sự cố vẫn ở trạng thái `Pending` cho đến khi có consumer ở B09. Khi có kết quả, `Completed` trả mảng `impacts`, còn `Failed` trả `errorCode`.
+
+## Phát sự kiện bằng Worker (B08)
+
+Chạy Docker Desktop. Trong cửa sổ PowerShell mới, đặt `ConnectionStrings__CloudImpact` trỏ đến cùng database với API, đã chạy script 04. Từ thư mục gốc chạy lần lượt
+
+```powershell
+docker compose up -d kafka
+dotnet run --project src/CloudImpact.Worker
+```
+
+Broker dành cho máy local, mặc định là `localhost:9092`. Có thể đổi địa chỉ phía Worker qua `Kafka__BootstrapServers`. Chỉ chạy một Worker. Mỗi lần Worker đọc tối đa 10 dòng chờ theo `message_id`, gửi tuần tự với khóa `resourceId` và chỉ cập nhật `sent_at` sau khi Kafka xác nhận. Nếu Worker dừng sau xác nhận nhưng trước khi cập nhật, bản tin có thể được phát lại.
+
+### Thử khi broker gián đoạn
+
+1. Giữ Worker chạy. Trong terminal khác, chạy `docker compose stop kafka` rồi POST một sự cố với `eventId` mới.
+2. Chạy truy vấn dưới đây. Sau vài giây, `attempts` tăng và `sent_at` vẫn là NULL.
+3. Chạy `docker compose start kafka`. Đối chiếu `eventId`, partition và offset trong log Worker. Chạy lại truy vấn để kiểm tra `sent_at`.
+
+```sql
+SELECT event_id, attempts, sent_at
+FROM outbox
+ORDER BY message_id DESC LIMIT 10;
+```
+
+Dùng `docker compose stop kafka` để giữ dữ liệu khi dừng. Broker thử nghiệm lưu dữ liệu trong container. Xóa hoặc tạo lại container sẽ mất bản tin và offset, trong khi các dòng đã đánh dấu gửi trong PostgreSQL sẽ không tự phát lại.
+
 ## Kiểm thử và CI
 
 Chạy riêng unit test khi chưa bật Docker.
@@ -105,7 +149,7 @@ dotnet test tests/CloudImpact.UnitTests
 dotnet test CloudImpact.slnx -c Release
 ```
 
-Testcontainers tạo PostgreSQL 17 riêng. WebApplicationFactory chạy API trong tiến trình kiểm thử. Bộ test gồm 12 unit test và 27 integration test, bao gồm 25 [ca dữ liệu mẫu](tests/CloudImpact.IntegrationTests/fixtures/impact-cases.json) và 2 ca 404. Không cần khởi động API hoặc nạp database cá nhân để chạy test.
+Testcontainers tạo PostgreSQL 17 riêng. WebApplicationFactory chạy API trong tiến trình kiểm thử. Bộ test gồm 12 unit test và 32 integration test, bao gồm 25 [ca truy vấn](tests/CloudImpact.IntegrationTests/fixtures/impact-cases.json), 2 ca 404 và 5 ca kiểm tra API sự cố và outbox. Không cần khởi động API hoặc nạp database cá nhân để chạy test.
 
 [GitHub Actions](.github/workflows/ci.yml) tự động restore, build Release và chạy kiểm thử khi push hoặc mở pull request.
 

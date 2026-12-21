@@ -1,0 +1,33 @@
+{
+  "eventId": "evt-001",
+  "status": "Completed",
+  "topologyVersion": "v1",
+  "resourceId": "db-core",
+  "impacts": [
+    {
+      "serviceId": "loan-api",
+      "hops": 1,
+      "path": [
+        "loan-api",
+        "db-core"
+      ]
+    },
+    {
+      "serviceId": "payout-api",
+      "hops": 1,
+      "path": [
+        "payout-api",
+        "db-core"
+      ]
+    },
+    {
+      "serviceId": "partner-api",
+      "hops": 2,
+      "path": [
+        "partner-api",
+        "loan-api",
+        "db-core"
+      ]
+    }
+  ]
+}

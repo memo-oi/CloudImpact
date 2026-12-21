@@ -1,11 +1,11 @@
-using CloudImpact.Core;
+﻿using CloudImpact.Core;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton(sp => NpgsqlDataSource.Create(
     sp.GetRequiredService<IConfiguration>().GetConnectionString("CloudImpact")
-    ?? "Host=localhost;Port=5432;Database=cloudimpact;Username=postgres;Password=123456"));
+    ?? "Host=localhost;Port=5432;Database=cloudimpact;Username=postgres"));
 builder.Services.AddScoped<IImpactQuery, PostgresImpactQuery>();
 var app = builder.Build();
 
@@ -31,11 +31,11 @@ app.MapGet("/api/v1/topologies/{version}/impact/{resourceId}",
     .WithName("GetImpact")
     .WithTags("Impact")
     .WithSummary("Tìm các dịch vụ bị ảnh hưởng và đường phụ thuộc ngắn nhất.")
-    .WithDescription("Thử version = v1 và resourceId = db-core để xem 3 dịch vụ. " +
-        "Với partner-api, kết quả là mảng rỗng. Phiên bản hoặc tài nguyên không tồn tại trả về 404.")
+    .WithDescription("Thử version = v1 và resourceId = db-core để xem 3 dịch vụ. Với partner-api, kết quả là mảng rỗng. Phiên bản hoặc tài nguyên không tồn tại trả về 404.")
     .Produces<Impact[]>()
     .Produces(StatusCodes.Status404NotFound);
 
+app.MapIncidents();
 app.Run();
 
 public partial class Program { }

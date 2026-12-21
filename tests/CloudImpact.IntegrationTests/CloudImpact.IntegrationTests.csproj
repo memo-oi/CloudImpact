@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -13,6 +13,8 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <ProjectReference Include="../../src/CloudImpact.Api/CloudImpact.Api.csproj" />
     <None Include="../../db/01-v1.sql" Link="01-v1.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../db/03-incidents.sql" Link="03-incidents.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../db/04-outbox.sql" Link="04-outbox.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Update="fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
